@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Speech Recognition</title>
+</head>
+<body>
+    <button id="start" type="button">Start Recognition</button>
+    <button id="end" type="button">Stop Recognition</button>
+    <p id="status">Ready</p>
+    <p id="output"></p>
+
+    <script>
+        const startButton = document.getElementById("start");
+        const stopButton = document.getElementById("end");
+        const statusText = document.getElementById("status");
+        const output = document.getElementById("output");
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition = null;
+        let keepListening = false;
+
+        function setStatus(message) {
+            statusText.textContent = message;
+        }
+
+        function startRecognition() {
+            output.textContent = "";
+
+            if (!SpeechRecognition) {
+                setStatus("ERROR: Speech recognition is not supported in this browser.");
+                return;
+            }
+
+            if (recognition) {
+                keepListening = false;
+                recognition.stop();
+                recognition = null;
+            }
+
+            recognition = new SpeechRecognition();
+            recognition.lang = "en-US";
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            keepListening = true;
+
+            recognition.onstart = function() {
+                setStatus("Listening...");
+            };
+
+            recognition.onresult = function(event) {
+                let finalText = "";
+                let interimText = "";
+
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalText += transcript + " ";
+                    } else {
+                        interimText += transcript;
+                    }
+                }
+
+                const currentText = (output.textContent + " " + finalText + interimText).trim();
+                output.textContent = currentText;
+            };
+
+            recognition.onerror = function(event) {
+                keepListening = false;
+                setStatus("ERROR: " + event.error);
+            };
+
+            recognition.onend = function() {
+                if (keepListening) {
+                    try {
+                        recognition.start();
+                    } catch (error) {
+                        setStatus("ERROR: " + error.message);
+                    }
+                } else {
+                    setStatus("Stopped");
+                }
+            };
+
+            try {
+                recognition.start();
+            } catch (error) {
+                keepListening = false;
+                setStatus("ERROR: " + error.message);
+            }
+        }
+
+        function stopRecognition() {
+            keepListening = false;
+            if (recognition) {
+                recognition.stop();
+            }
+            setStatus("Stopped");
+        }
+
+        startButton.addEventListener("click", startRecognition);
+        stopButton.addEventListener("click", stopRecognition);
+
+        window.startRecognition = startRecognition;
+        window.stopRecognition = stopRecognition;
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+python-dotenv #python-dotenv → Stores secret values (API keys, passwords) in a .env file safely.
+groq #groq → Connects Python to Groq AI APIs (run AI models).
+AppOpener #AppOpener → Open apps from Python (example: open Chrome, Calculator).
+pywhatkit #pywhatkit → Automate WhatsApp messages, search, YouTube actions.
+bs4 #bs4 (BeautifulSoup) → Read and extract data from websites (web scraping).
+pillow #pillow → Work with images (resize, crop, edit photos).
+rich #rich → Makes terminal output colorful and beautiful.
+requests #requests → Send HTTP requests (talk to websites/APIs).
+keyboard #keyboard → Detect keyboard presses or automate key presses.
+cohere #cohere → Connect Python with Cohere AI models.
+googlesearch-python #googlesearch-python → Search Google and get results in Python.
+selenium #selenium → Automate browsers (click, login, fill forms).
+mtranslate #mtranslate → Translate text between languages.
+pygame #pygame → Make games in Python.
+edge-tts #edge-tts → Convert text into speech using Microsoft Edge voices.
+PyQt5 #PyQt5 → Build desktop GUI apps (windows, buttons, forms).
+webdriver-manager #webdriver-manager → Automatically download/manage browser drivers for Selenium.
